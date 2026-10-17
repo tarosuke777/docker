@@ -119,8 +119,21 @@ RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" &&
     php composer-setup.php --install-dir=/usr/local/bin --filename=composer && \
     php -r "unlink('composer-setup.php');"
 
+# --- hcmd（自作コマンド） のセットアップ ---
+ENV HCMD_ROOT="/usr/local/hcmd"
+RUN git clone https://github.com/tarosuke777/hcmd-go.git "$HCMD_ROOT"
+
+# hcmd にパスを通す
+ENV PATH="$HCMD_ROOT:${PATH}"
+
 # Playwright (ブラウザ本体と依存パッケージ) のインストール
 RUN npx playwright install --with-deps
 
 WORKDIR /root
+
+# （既存のDockerfileの末尾などに追加）
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["bash"]

@@ -18,5 +18,16 @@ services:
       # - "18000:8000"
     volumes:
       - ai_project_data:/root
+    secrets:
+      - JENKINS_USER
+      - JENKINS_API_TOKEN
+    environment:
+      - JENKINS_URL=https://jnk.home.arpa
 volumes:
   ai_project_data:
+
+secrets:
+  JENKINS_USER:
+    file: C:\\dev\\secrets\\jenkins_user.txt
+  JENKINS_API_TOKEN:
+    file: C:\\dev\\secrets\\jenkins_api_token.txt
