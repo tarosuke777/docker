@@ -1,0 +1,275 @@
+-- Create "activity_log" table
+CREATE TABLE `activity_log` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `activity_date` date NOT NULL,
+  `target_type` varchar(32) NOT NULL,
+  `target_id` int NOT NULL,
+  `memo` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) COLLATE utf8mb4_uca1400_ai_ci;
+-- Create "artist" table
+CREATE TABLE `artist` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci AUTO_INCREMENT 22;
+-- Create "author" table
+CREATE TABLE `author` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "book" table
+CREATE TABLE `book` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NULL,
+  `author_id` int NULL,
+  `link` varchar(255) NULL,
+  `note` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `genre` int NOT NULL DEFAULT 99 COMMENT "ジャンルコード",
+  `is_adult` bool NOT NULL DEFAULT 0 COMMENT "成人向けフラグ(1:真, 0:偽)",
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "casts" table
+CREATE TABLE `casts` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  `link` varchar(255) NULL,
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "coding_log" table
+CREATE TABLE `coding_log` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `solved_date` date NOT NULL,
+  `problem_url` varchar(512) NOT NULL,
+  `memo` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) COLLATE utf8mb4_uca1400_ai_ci AUTO_INCREMENT 5;
+-- Create "company" table
+CREATE TABLE `company` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `note` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  `job_application_history` text NULL,
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "diary" table
+CREATE TABLE `diary` (
+  `diary_id` int NOT NULL AUTO_INCREMENT,
+  `diary_date` date NOT NULL,
+  `todo_plan` text NULL,
+  `todo_actual` text NULL,
+  `fun_plan` int NULL,
+  `fun_actual` int NULL,
+  `comment_plan` text NULL,
+  `comment_actual` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`diary_id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "google_calendar" table
+CREATE TABLE `google_calendar` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `calendar_id` varchar(255) NOT NULL,
+  `name` varchar(50) NULL,
+  `color` varchar(7) NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) COLLATE utf8mb4_uca1400_ai_ci;
+-- Create "movie" table
+CREATE TABLE `movie` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NULL,
+  `note` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `cast_id` int NULL,
+  `link` varchar(255) NULL,
+  `genre` int NOT NULL DEFAULT 99 COMMENT "ジャンルコード",
+  `is_adult` bool NOT NULL DEFAULT 0 COMMENT "成人向けフラグ(1:真, 0:偽)",
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "music" table
+CREATE TABLE `music` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NULL,
+  `artist_id` int NULL,
+  `link` varchar(255) NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci AUTO_INCREMENT 30;
+-- Create "task" table
+CREATE TABLE `task` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `note` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `status` int NOT NULL DEFAULT 1 COMMENT "ステータス",
+  `category` int NOT NULL DEFAULT 1 COMMENT "タブ分類 (1: 今すぐやるタスク, 2: 将来やりたいこと)",
+  `importance` int NULL COMMENT "重要度 (1: 高, 2: 低)",
+  `urgency` int NULL COMMENT "緊急度 (1: 高, 2: 低)",
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `id` (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "training" table
+CREATE TABLE `training` (
+  `training_id` int NOT NULL AUTO_INCREMENT,
+  `training_date` date NOT NULL,
+  `training_menu_id` int NULL,
+  `weight` int NULL,
+  `reps` int NULL,
+  `sets` int NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`training_id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "training_menu" table
+CREATE TABLE `training_menu` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL,
+  `target_area_id` int NULL,
+  `link` varchar(255) NULL,
+  `max_weight` int NULL,
+  `max_reps` int NULL,
+  `max_sets` int NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "book_reading_log" table
+CREATE TABLE `book_reading_log` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `read_date` date NOT NULL,
+  `book_id` int NOT NULL,
+  `memo` text NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  INDEX `fk_book_reading_log_book` (`book_id`),
+  CONSTRAINT `fk_book_reading_log_book` FOREIGN KEY (`book_id`) REFERENCES `book` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
+) COLLATE utf8mb4_uca1400_ai_ci;
+-- Create "business" table
+CREATE TABLE `business` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `genre` varchar(50) NOT NULL,
+  `status` varchar(50) NOT NULL,
+  `overview` text NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT (current_timestamp()),
+  `updated_at` timestamp NOT NULL DEFAULT (current_timestamp()),
+  `created_by` int NOT NULL,
+  `updated_by` int NOT NULL,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) COLLATE utf8mb4_uca1400_ai_ci;
+-- Create "business_model_canvas" table
+CREATE TABLE `business_model_canvas` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `business_id` int NOT NULL,
+  `customer_segments` text NULL,
+  `value_proposition` text NULL,
+  `channels` text NULL,
+  `customer_relationships` text NULL,
+  `revenue_streams` text NULL,
+  `key_resources` text NULL,
+  `key_activities` text NULL,
+  `key_partners` text NULL,
+  `cost_structure` text NULL,
+  `created_at` timestamp NOT NULL DEFAULT (current_timestamp()),
+  `updated_at` timestamp NOT NULL DEFAULT (current_timestamp()),
+  `created_by` int NOT NULL,
+  `updated_by` int NOT NULL,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `business_id` (`business_id`),
+  CONSTRAINT `fk_business_model_canvas_business` FOREIGN KEY (`business_id`) REFERENCES `business` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
+) COLLATE utf8mb4_uca1400_ai_ci;
+-- Create "user" table
+CREATE TABLE `user` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NULL,
+  `password` varchar(100) NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `version` int NOT NULL DEFAULT 0,
+  `role` int NOT NULL DEFAULT 2,
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+-- Create "webauthn_credentials" table
+CREATE TABLE `webauthn_credentials` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `credential_id` varchar(512) NOT NULL,
+  `public_key` blob NOT NULL,
+  `count` bigint NOT NULL DEFAULT 0,
+  `label` varchar(255) NULL,
+  `attestation_object` blob NULL,
+  PRIMARY KEY (`id`),
+  INDEX `fk_webauthn_credentials_user` (`user_id`),
+  UNIQUE INDEX `uk_webauthn_credentials_credential_id` (`credential_id`),
+  CONSTRAINT `fk_webauthn_credentials_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
+) COLLATE utf8mb4_uca1400_ai_ci AUTO_INCREMENT 2;

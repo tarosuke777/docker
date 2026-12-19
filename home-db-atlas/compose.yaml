@@ -1,0 +1,29 @@
+services:
+  atlas:
+    build:
+      context: .
+      dockerfile: Dockerfile.atlas
+    profiles: ["tools"]
+    environment:
+      ATLAS_DB_HOST: home-db-mariadb
+      ATLAS_DB_PORT: "3306"
+      ATLAS_DB_NAME: hms
+      ATLAS_DB_DEV_NAME: hms_atlas_dev
+      ATLAS_DB_USER: hms
+      ATLAS_DB_PASSWORD_FILE: /run/secrets/mysql_hms_user_password
+    volumes:
+      - ./atlas.hcl:/work/atlas.hcl:ro
+      - ./schema.sql:/work/schema.sql
+    working_dir: /work
+    networks:
+      - home_network
+    secrets:
+      - mysql_hms_user_password
+
+networks:
+  home_network:
+    external: true
+
+secrets:
+  mysql_hms_user_password:
+    file: C:\\dev\\secrets\\mysql_hms_user_password.txt
