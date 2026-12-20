@@ -12,6 +12,7 @@ CREATE TABLE `activity_log` (
   `version` int NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
 -- Create "artist" table
 CREATE TABLE `artist` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -21,8 +22,10 @@ CREATE TABLE `artist` (
   `version` int NOT NULL DEFAULT 0,
   `created_by` int NOT NULL DEFAULT 0,
   `updated_by` int NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
-) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci AUTO_INCREMENT 22;
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_artist_name` (`name`)
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "author" table
 CREATE TABLE `author` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -32,8 +35,10 @@ CREATE TABLE `author` (
   `version` int NOT NULL DEFAULT 0,
   `created_by` int NOT NULL DEFAULT 0,
   `updated_by` int NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_author_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "book" table
 CREATE TABLE `book` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -48,8 +53,10 @@ CREATE TABLE `book` (
   `updated_by` int NOT NULL DEFAULT 0,
   `genre` int NOT NULL DEFAULT 99 COMMENT "ジャンルコード",
   `is_adult` bool NOT NULL DEFAULT 0 COMMENT "成人向けフラグ(1:真, 0:偽)",
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_book_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "casts" table
 CREATE TABLE `casts` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -60,8 +67,10 @@ CREATE TABLE `casts` (
   `updated_by` int NOT NULL DEFAULT 0,
   `version` int NOT NULL DEFAULT 0,
   `link` varchar(255) NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_casts_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "coding_log" table
 CREATE TABLE `coding_log` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -75,6 +84,7 @@ CREATE TABLE `coding_log` (
   `version` int NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
 ) COLLATE utf8mb4_uca1400_ai_ci AUTO_INCREMENT 5;
+
 -- Create "company" table
 CREATE TABLE `company` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -86,8 +96,10 @@ CREATE TABLE `company` (
   `updated_by` int NOT NULL DEFAULT 0,
   `version` int NOT NULL DEFAULT 0,
   `job_application_history` text NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_company_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "diary" table
 CREATE TABLE `diary` (
   `diary_id` int NOT NULL AUTO_INCREMENT,
@@ -105,6 +117,7 @@ CREATE TABLE `diary` (
   `updated_by` int NOT NULL DEFAULT 0,
   PRIMARY KEY (`diary_id`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "google_calendar" table
 CREATE TABLE `google_calendar` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -116,8 +129,10 @@ CREATE TABLE `google_calendar` (
   `created_by` int NOT NULL DEFAULT 0,
   `updated_by` int NOT NULL DEFAULT 0,
   `version` int NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_google_calendar_name` (`name`)
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
 -- Create "movie" table
 CREATE TABLE `movie` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -132,8 +147,10 @@ CREATE TABLE `movie` (
   `link` varchar(255) NULL,
   `genre` int NOT NULL DEFAULT 99 COMMENT "ジャンルコード",
   `is_adult` bool NOT NULL DEFAULT 0 COMMENT "成人向けフラグ(1:真, 0:偽)",
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_movie_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "music" table
 CREATE TABLE `music` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -145,8 +162,10 @@ CREATE TABLE `music` (
   `version` int NOT NULL DEFAULT 0,
   `created_by` int NOT NULL DEFAULT 0,
   `updated_by` int NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_music_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci AUTO_INCREMENT 30;
+
 -- Create "task" table
 CREATE TABLE `task` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -162,8 +181,10 @@ CREATE TABLE `task` (
   `importance` int NULL COMMENT "重要度 (1: 高, 2: 低)",
   `urgency` int NULL COMMENT "緊急度 (1: 高, 2: 低)",
   PRIMARY KEY (`id`),
-  UNIQUE INDEX `id` (`id`)
+  UNIQUE INDEX `id` (`id`),
+  UNIQUE KEY `uq_task_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "training" table
 CREATE TABLE `training` (
   `training_id` int NOT NULL AUTO_INCREMENT,
@@ -179,6 +200,7 @@ CREATE TABLE `training` (
   `updated_by` int NOT NULL DEFAULT 0,
   PRIMARY KEY (`training_id`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "training_menu" table
 CREATE TABLE `training_menu` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -193,8 +215,10 @@ CREATE TABLE `training_menu` (
   `version` int NOT NULL DEFAULT 0,
   `created_by` int NOT NULL DEFAULT 0,
   `updated_by` int NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_training_menu_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "book_reading_log" table
 CREATE TABLE `book_reading_log` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -210,6 +234,7 @@ CREATE TABLE `book_reading_log` (
   INDEX `fk_book_reading_log_book` (`book_id`),
   CONSTRAINT `fk_book_reading_log_book` FOREIGN KEY (`book_id`) REFERENCES `book` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
 -- Create "business" table
 CREATE TABLE `business` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -222,8 +247,10 @@ CREATE TABLE `business` (
   `created_by` int NOT NULL,
   `updated_by` int NOT NULL,
   `version` int NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_business_name` (`name`)
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
 -- Create "business_model_canvas" table
 CREATE TABLE `business_model_canvas` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -246,6 +273,7 @@ CREATE TABLE `business_model_canvas` (
   UNIQUE INDEX `business_id` (`business_id`),
   CONSTRAINT `fk_business_model_canvas_business` FOREIGN KEY (`business_id`) REFERENCES `business` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
 -- Create "user" table
 CREATE TABLE `user` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -257,8 +285,10 @@ CREATE TABLE `user` (
   `role` int NOT NULL DEFAULT 2,
   `created_by` int NOT NULL DEFAULT 0,
   `updated_by` int NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_user_name` (`name`)
 ) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 -- Create "webauthn_credentials" table
 CREATE TABLE `webauthn_credentials` (
   `id` bigint NOT NULL AUTO_INCREMENT,
@@ -273,3 +303,14 @@ CREATE TABLE `webauthn_credentials` (
   UNIQUE INDEX `uk_webauthn_credentials_credential_id` (`credential_id`),
   CONSTRAINT `fk_webauthn_credentials_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
 ) COLLATE utf8mb4_uca1400_ai_ci AUTO_INCREMENT 2;
+
+-- Create "webauthn_sessions" table
+CREATE TABLE IF NOT EXISTS `webauthn_sessions` (
+  `session_id_hash` binary(32) NOT NULL,
+  `user_id` int NULL,
+  `ceremony_type` varchar(24) NOT NULL,
+  `session_data` json NOT NULL,
+  `expires_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`session_id_hash`),
+  INDEX `idx_webauthn_sessions_expires_at` (`expires_at`)
+) COLLATE utf8mb4_uca1400_ai_ci;
