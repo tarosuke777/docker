@@ -16,9 +16,6 @@ if [ -z "$PASS" ]; then
   exit 1
 fi
 
-# valkey-server と healthcheck の両方から参照できるよう環境変数へ渡す（必要なら）
-export VALKEY_PASSWORD="$PASS"
-
 exec valkey-server \
   --appendonly yes \
   --appendfsync everysec \
