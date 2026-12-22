@@ -1,0 +1,34 @@
+services:
+  valkey-bff:
+    image: valkey/valkey:8-alpine
+    container_name: valkey-bff
+    volumes:
+      - valkey_bff_data:/data
+      - ./entrypoint.sh:/usr/local/bin/entrypoint.sh:ro
+    entrypoint: ["/usr/local/bin/entrypoint.sh"]
+    secrets:
+      - valkey_password
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - |
+          set -eu
+          PASS="$$(tr -d '\r\n' < /run/secrets/valkey_password)"
+          VALKEYCLI_AUTH="$$PASS" valkey-cli ping | grep -q PONG
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - home_network
+
+volumes:
+  valkey_bff_data:
+
+networks:
+  home_network:
+    external: true
+
+secrets:
+  valkey_password:
+    file: C:\\dev\\secrets\\valkey_password.txt
