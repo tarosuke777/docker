@@ -59,6 +59,11 @@ RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
+# Valkey（valkey-server / valkey-cli）のインストール
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends valkey-server valkey-tools && \
+    rm -rf /var/lib/apt/lists/*
+
 # GitHub CLI (gh) のリポジトリ追加とインストール
 RUN mkdir -p /etc/apt/keyrings && \
     wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null && \
@@ -114,10 +119,16 @@ RUN phpenv install 8.5.0 && \
     phpenv rehash
 
 # --- Composer の公式インストーラー経由でのインストール ---
-RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && \
-    php -r "if (hash_file('sha384', 'composer-setup.php') === 'c8b085408188070d5f52bcfe4ecfbee5f727afa458b2573b8eaaf77b3419b0bf2768dc67c86944da1544f06fa544fd47') { echo 'Installer verified'.PHP_EOL; } else { echo 'Installer corrupt'.PHP_EOL; unlink('composer-setup.php'); exit(1); }" && \
+RUN EXPECTED_CHECKSUM="$(curl -fsSL https://composer.github.io/installer.sig)" && \
+    php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && \
+    ACTUAL_CHECKSUM="$(php -r "echo hash_file('sha384', 'composer-setup.php');")" && \
+    if [ "$EXPECTED_CHECKSUM" != "$ACTUAL_CHECKSUM" ]; then \
+        >&2 echo 'ERROR: Invalid installer checksum'; \
+        rm -f composer-setup.php; \
+        exit 1; \
+    fi && \
     php composer-setup.php --install-dir=/usr/local/bin --filename=composer && \
-    php -r "unlink('composer-setup.php');"
+    rm -f composer-setup.php
 
 # --- hcmd（自作コマンド） のセットアップ ---
 ENV HCMD_ROOT="/usr/local/hcmd"
