@@ -83,7 +83,7 @@ CREATE TABLE `coding_log` (
   `updated_by` int NOT NULL DEFAULT 0,
   `version` int NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) COLLATE utf8mb4_uca1400_ai_ci AUTO_INCREMENT 5;
+) COLLATE utf8mb4_uca1400_ai_ci;
 
 -- Create "company" table
 CREATE TABLE `company` (
@@ -164,7 +164,7 @@ CREATE TABLE `music` (
   `updated_by` int NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_music_name` (`name`)
-) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci AUTO_INCREMENT 30;
+) CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 
 -- Create "task" table
 CREATE TABLE `task` (
@@ -274,6 +274,20 @@ CREATE TABLE `business_model_canvas` (
   CONSTRAINT `fk_business_model_canvas_business` FOREIGN KEY (`business_id`) REFERENCES `business` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
 ) COLLATE utf8mb4_uca1400_ai_ci;
 
+-- Create "service_link" table
+CREATE TABLE `service_link` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `title` varchar(100) NOT NULL,
+  `description` text NULL,
+  `url` varchar(512) NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) COLLATE utf8mb4_uca1400_ai_ci;
+
 -- Create "user" table
 CREATE TABLE `user` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -302,7 +316,7 @@ CREATE TABLE `webauthn_credentials` (
   INDEX `fk_webauthn_credentials_user` (`user_id`),
   UNIQUE INDEX `uk_webauthn_credentials_credential_id` (`credential_id`),
   CONSTRAINT `fk_webauthn_credentials_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON UPDATE RESTRICT ON DELETE CASCADE
-) COLLATE utf8mb4_uca1400_ai_ci AUTO_INCREMENT 2;
+) COLLATE utf8mb4_uca1400_ai_ci;
 
 -- Create "webauthn_sessions" table
 CREATE TABLE IF NOT EXISTS `webauthn_sessions` (
