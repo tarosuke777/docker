@@ -280,6 +280,7 @@ CREATE TABLE `game_videos` (
   `title` varchar(255) NOT NULL,
   `name` varchar(255) NULL,
   `file_name` varchar(255) NOT NULL,
+  `file_created_at` datetime(6) NOT NULL,
   `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
   `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
   `created_by` int NOT NULL DEFAULT 0,
