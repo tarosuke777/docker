@@ -289,6 +289,21 @@ CREATE TABLE `game_videos` (
   PRIMARY KEY (`id`)
 ) COLLATE utf8mb4_uca1400_ai_ci;
 
+-- Create "images" table
+CREATE TABLE `images` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `genre` varchar(50) NULL,
+  `name` varchar(255) NULL,
+  `file_name` varchar(255) NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) COLLATE utf8mb4_uca1400_ai_ci;
+
+
 -- Create "service_link" table
 CREATE TABLE `service_link` (
   `id` int NOT NULL AUTO_INCREMENT,
