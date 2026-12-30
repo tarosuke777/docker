@@ -358,3 +358,39 @@ CREATE TABLE IF NOT EXISTS `webauthn_sessions` (
   PRIMARY KEY (`session_id_hash`),
   INDEX `idx_webauthn_sessions_expires_at` (`expires_at`)
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
+-- Create "foods" table
+CREATE TABLE `foods` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(120) NOT NULL,
+  `calories_kcal` decimal(7, 2) NOT NULL,
+  `protein_g` decimal(6, 2) NOT NULL,
+  `fat_g` decimal(6, 2) NOT NULL,
+  `carbs_g` decimal(6, 2) NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_foods_name` (`name`)
+) COLLATE utf8mb4_uca1400_ai_ci;
+
+-- Create "meal_logs" table
+CREATE TABLE `meal_logs` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `eaten_date` date NOT NULL,
+  `eaten_at` datetime(6) NULL,
+  `meal_type` varchar(20) NULL,
+  `food_id` int NOT NULL,
+  `is_estimated` tinyint(1) NOT NULL DEFAULT 0,
+  `note` varchar(255) NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  INDEX `idx_meal_logs_date` (`eaten_date`),
+  CONSTRAINT `fk_meal_logs_food` FOREIGN KEY (`food_id`) REFERENCES `foods` (`id`) ON DELETE RESTRICT
+) COLLATE utf8mb4_uca1400_ai_ci;
