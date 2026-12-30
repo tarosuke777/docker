@@ -380,10 +380,8 @@ CREATE TABLE `foods` (
 CREATE TABLE `meal_logs` (
   `id` int NOT NULL AUTO_INCREMENT,
   `eaten_date` date NOT NULL,
-  `eaten_at` datetime(6) NULL,
   `meal_type` varchar(20) NULL,
   `food_id` int NOT NULL,
-  `is_estimated` tinyint(1) NOT NULL DEFAULT 0,
   `note` varchar(255) NULL,
   `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
   `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
