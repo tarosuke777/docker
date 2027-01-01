@@ -26,5 +26,11 @@ if ! valkey-cli -h 127.0.0.1 -p "$VALKEY_PORT" ping >/dev/null 2>&1; then
         --logfile /tmp/valkey-data/valkey.log
 fi
 
+# スキル配置（手動編集を優先するなら cp -n、イメージ更新を優先するなら cp -f）
+if [ -r /usr/local/share/agent-skills/jenkins-build/SKILL.md ]; then
+    mkdir -p /root/.agents/skills/jenkins-build
+    cp -n /usr/local/share/agent-skills/jenkins-build/SKILL.md /root/.agents/skills/jenkins-build/SKILL.md 2>/dev/null || true
+fi
+
 # コンテナの本来のプロセス（CMDで指定されたもの）に処理を引き継ぐ
 exec "$@"

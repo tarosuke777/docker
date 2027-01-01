@@ -146,5 +146,8 @@ WORKDIR /root
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
+# イメージ内（ボリュームと被らない場所）へ退避コピーする例
+COPY .agents/skills/jenkins-build/SKILL.md /usr/local/share/agent-skills/jenkins-build/SKILL.md
+
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["bash"]

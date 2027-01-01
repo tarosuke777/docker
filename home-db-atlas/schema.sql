@@ -392,3 +392,42 @@ CREATE TABLE `meal_logs` (
   INDEX `idx_meal_logs_date` (`eaten_date`),
   CONSTRAINT `fk_meal_logs_food` FOREIGN KEY (`food_id`) REFERENCES `foods` (`id`) ON DELETE RESTRICT
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
+-- Create "time_categories" table
+-- group_code patterns:
+--   'advance'   : 前進・資産形成系（転職活動、投資、趣味開発、読書）
+--   'condition' : コンディショニング系（トレーニング、休憩）
+--   'leisure'   : 娯楽・受動インプット系（ゲーム、アニメ、YouTube）
+CREATE TABLE `time_categories` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(64) NOT NULL,
+  `group_code` varchar(16) NOT NULL COMMENT 'advance | condition | leisure',
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_time_categories_name` (`name`),
+  CONSTRAINT `chk_time_categories_group_code`
+    CHECK (`group_code` IN ('advance', 'condition', 'leisure'))
+) COLLATE utf8mb4_uca1400_ai_ci;
+
+-- Create "time_logs" table
+CREATE TABLE `time_logs` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `category_id` int NOT NULL,
+  `log_date` date NOT NULL,
+  `minutes` int NOT NULL,
+  `seconds` int NOT NULL DEFAULT 0,
+  `memo` varchar(255) NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  INDEX `idx_time_logs_date` (`log_date`),
+  INDEX `idx_time_logs_category_date` (`category_id`, `log_date`),
+  CONSTRAINT `fk_time_logs_category` FOREIGN KEY (`category_id`) REFERENCES `time_categories` (`id`) ON DELETE RESTRICT
+) COLLATE utf8mb4_uca1400_ai_ci;
