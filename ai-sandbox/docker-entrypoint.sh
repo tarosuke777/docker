@@ -26,10 +26,16 @@ if ! valkey-cli -h 127.0.0.1 -p "$VALKEY_PORT" ping >/dev/null 2>&1; then
         --logfile /tmp/valkey-data/valkey.log
 fi
 
-# スキル配置（手動編集を優先するなら cp -n、イメージ更新を優先するなら cp -f）
-if [ -r /usr/local/share/agent-skills/jenkins-build/SKILL.md ]; then
-    mkdir -p /root/.agents/skills/jenkins-build
-    cp -n /usr/local/share/agent-skills/jenkins-build/SKILL.md /root/.agents/skills/jenkins-build/SKILL.md 2>/dev/null || true
+# スキルフォルダを丸ごと配置（既存ディレクトリを壊さない: cp -rn）
+if [ -d /usr/local/share/agent-skills ]; then
+    mkdir -p /root/.agents/skills
+    for skill_dir in /usr/local/share/agent-skills/*; do
+        [ -d "$skill_dir" ] || continue
+        skill_name="$(basename "$skill_dir")"
+        if [ ! -e "/root/.agents/skills/${skill_name}" ]; then
+            cp -r "$skill_dir" "/root/.agents/skills/${skill_name}"
+        fi
+    done
 fi
 
 # コンテナの本来のプロセス（CMDで指定されたもの）に処理を引き継ぐ
