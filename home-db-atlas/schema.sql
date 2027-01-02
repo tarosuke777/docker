@@ -431,3 +431,45 @@ CREATE TABLE `time_logs` (
   INDEX `idx_time_logs_category_date` (`category_id`, `log_date`),
   CONSTRAINT `fk_time_logs_category` FOREIGN KEY (`category_id`) REFERENCES `time_categories` (`id`) ON DELETE RESTRICT
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
+-- Create "asset_items" table
+-- category patterns:
+--   'SAVING'     : 貯蓄系（三菱UFJ銀行、個人向け国債など）
+--   'INVESTMENT' : 投資系（投資信託、株式など）
+CREATE TABLE `asset_items` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `category` varchar(20) NOT NULL COMMENT 'SAVING | INVESTMENT',
+  `name` varchar(100) NOT NULL,
+  `note` varchar(255) NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_asset_items_name` (`name`),
+  INDEX `idx_asset_items_category` (`category`, `id`),
+  CONSTRAINT `chk_asset_items_category`
+    CHECK (`category` IN ('SAVING', 'INVESTMENT'))
+) COLLATE utf8mb4_uca1400_ai_ci;
+
+CREATE TABLE `monthly_asset_logs` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `asset_item_id` int NOT NULL,
+  `target_month` char(7) NOT NULL COMMENT 'YYYY-MM',
+  `evaluation_amount` bigint NOT NULL,
+  `memo` varchar(255) NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_monthly_asset_logs_month_item` (`target_month`, `asset_item_id`),
+  INDEX `idx_monthly_asset_logs_month` (`target_month`),
+  INDEX `idx_monthly_asset_logs_item_month` (`asset_item_id`, `target_month`),
+  CONSTRAINT `chk_monthly_asset_logs_month`
+    CHECK (`target_month` REGEXP '^[0-9]{4}-(0[1-9]|1[0-2])$'),
+  CONSTRAINT `fk_monthly_asset_logs_item`
+    FOREIGN KEY (`asset_item_id`) REFERENCES `asset_items` (`id`) ON DELETE RESTRICT
+) COLLATE utf8mb4_uca1400_ai_ci;

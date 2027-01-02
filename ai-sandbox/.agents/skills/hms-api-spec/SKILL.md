@@ -1,4 +1,3 @@
-mkdir -p .agents/skills/hms-api-spec && cat <<'EOF' > .agents/skills/hms-api-spec/SKILL.md
 ---
 name: hms-api-spec
 description: Fetch and summarize the OpenAPI 3.0 specification from [https://api.hms.home.arpa/openapi-3.0.json](https://api.hms.home.arpa/openapi-3.0.json) (with fallback to Swagger UI discovery) for API design, client code, or endpoint checks.
@@ -37,4 +36,3 @@ description: Fetch and summarize the OpenAPI 3.0 specification from [https://api
 
 - `404` の場合: リバースプロキシ配下のパス設定や、Swagger UI 側の `url` 指定を確認する。
 - `401/403` の場合: 認証ヘッダや Cookie の要件を確認する。
-EOF
