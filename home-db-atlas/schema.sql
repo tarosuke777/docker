@@ -473,3 +473,24 @@ CREATE TABLE `monthly_asset_logs` (
   CONSTRAINT `fk_monthly_asset_logs_item`
     FOREIGN KEY (`asset_item_id`) REFERENCES `asset_items` (`id`) ON DELETE RESTRICT
 ) COLLATE utf8mb4_uca1400_ai_ci;
+
+-- Create "memory_notes" table
+-- kind patterns:
+--   'RECALL'  : 記憶（思い出しの練習・残像）
+--   'IMAGINE' : 想像（妄想力の練習・予行）
+CREATE TABLE `memory_notes` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `kind` varchar(20) NOT NULL COMMENT 'RECALL | IMAGINE',
+  `title` varchar(120) NOT NULL,
+  `cue` varchar(255) NULL,
+  `body` text NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `updated_at` datetime(6) NOT NULL DEFAULT (current_timestamp(6)),
+  `created_by` int NOT NULL DEFAULT 0,
+  `updated_by` int NOT NULL DEFAULT 0,
+  `version` int NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  INDEX `idx_memory_notes_kind` (`kind`),
+  CONSTRAINT `chk_memory_notes_kind`
+    CHECK (`kind` IN ('RECALL', 'IMAGINE'))
+) COLLATE utf8mb4_uca1400_ai_ci;

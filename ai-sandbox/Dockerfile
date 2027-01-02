@@ -9,8 +9,16 @@ RUN apt-get update && \
     curl \
     wget \
     gnupg \
-    tar && \
+    tar \
+    vim \
+    locales && \
+    locale-gen en_US.UTF-8 ja_JP.UTF-8 && \
+    update-locale LANG=en_US.UTF-8 && \
     rm -rf /var/lib/apt/lists/*
+
+ENV LANG=en_US.UTF-8 \
+    LANGUAGE=en_US:en \
+    LC_ALL=en_US.UTF-8
 
 # --- Ruby / rbenv のビルド依存パッケージ ＆ MySQLクライアントライブラリのインストール ---
 RUN apt-get update && \
@@ -113,7 +121,7 @@ RUN echo 'export PHPENV_ROOT="/usr/local/phpenv"' >> /root/.bashrc && \
     echo 'export PATH="$PHPENV_ROOT/bin:$PHPENV_ROOT/shims:$PATH"' >> /root/.bashrc && \
     echo 'eval "$(phpenv init -)"' >> /root/.bashrc
 
-# PHP 8.2.20 のビルド＆グローバル設定
+# PHP 8.5.0 のビルド＆グローバル設定
 RUN phpenv install 8.5.0 && \
     phpenv global 8.5.0 && \
     phpenv rehash
@@ -145,6 +153,10 @@ WORKDIR /root
 # （既存のDockerfileの末尾などに追加）
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# ai-run をビルドコンテキスト（カレントディレクトリ）から配置
+COPY ai-run /root/.local/bin/ai-run
+RUN chmod +x /root/.local/bin/ai-run
 
 # イメージ内（ボリュームと被らない場所）へ退避コピーする例
 COPY .agents/skills/ /usr/local/share/agent-skills/
